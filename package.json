@@ -7,6 +7,7 @@
 		"typecheck": "bun check",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
+		"db:studio": "bunx --bun drizzle-kit studio",
 		"dev": "bun --watch src/server.ts",
 		"check": "biome check",
 		"check:write": "biome check --write",
