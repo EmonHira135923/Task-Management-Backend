@@ -1,6 +1,13 @@
 import "dotenv/config"
 
-export const env = {
-	PORT: Number(process.env.PORT),
-	DATABASE_URL: String(process.env.DATABASE_URL),
+const db_url = String(process.env.DATABASE_URL)
+if (!db_url) {
+	throw new Error("Database url is missing!!!")
 }
+
+const env = {
+	port: Number(process.env.PORT),
+	database_url: db_url,
+}
+
+export default env
