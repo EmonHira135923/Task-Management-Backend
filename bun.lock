@@ -23,7 +23,6 @@
         "@types/jsonwebtoken": "^9.0.10",
         "@types/node": "^26.6.12",
         "@types/pg": "^8.23.1",
-        "node": "^27.0.0-alpha.0.5.0",
         "typescript": "^7.1.2",
       },
       "peerDependencies": {
@@ -252,11 +251,7 @@
 
     "negotiator": ["negotiator@1.1.0", "", { "dependencies": { "content-type": "^2.1.0" } }, "sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg=="],
 
-    "node": ["node@27.0.0-alpha.0.5.0", "", { "dependencies": { "node-bin-setup": "^1.0.0" }, "hasInstallScript": true, "bin": { "node": "bin/node" } }, "sha512-kNEewtZZIximdqR8UQbscNhKDwoHrS5mIGZ0QoXq/CgO7QPxfQx5J72TDJ1xr38dY20NAGiV3cQ4Zy/EvOWeVA=="],
-
     "node-addon-api": ["node-addon-api@8.9.2", "", {}, "sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg=="],
-
-    "node-bin-setup": ["node-bin-setup@1.1.4", "", {}, "sha512-vWNHOne0ZUavArqPP5LJta50+S8R261Fr5SvGul37HbEDcowvLjwdvd0ZeSr0r2lTSrPxl6okq9QUw8BFGiAxA=="],
 
     "node-gyp-build": ["node-gyp-build@4.8.4", "", { "bin": { "node-gyp-build": "bin.js", "node-gyp-build-optional": "optional.js", "node-gyp-build-test": "build-test.js" } }, "sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ=="],
 
