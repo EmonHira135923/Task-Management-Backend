@@ -2,7 +2,8 @@
 
 > A backend project built with **Bun**, **TypeScript**, **Express**, **PostgreSQL** and **Drizzle ORM**.
 
-It currently has a basic "project working" route and a `users` database table.
+It has a health-style root route and user endpoints for listing, creating, and
+looking up users by ID. User data is stored in PostgreSQL through Drizzle ORM.
 
 ## 📑 Contents
 
@@ -66,7 +67,7 @@ DATABASE_URL=postgresql://postgres:password@localhost:5432/task_flow_management
 | Command             | What it does                        |
 | ------------------- | ----------------------------------- |
 | `bun run dev`       | Start `src/server.ts` in watch mode |
-| `bun run typecheck` | Run `bun check`                     |
+| `bun run typecheck` | Run `bun check` (Biome checks)       |
 
 ### Code Quality (Biome)
 
@@ -106,11 +107,16 @@ Task-Flow-Management/
 │   │   ├── schema/
 │   │   │   └── users.ts        # Users table
 │   │   └── index.ts            # Database connection and check
+│   ├── modules/
+│   │   └── users/
+│   │       ├── users.routes.ts      # User endpoint declarations
+│   │       ├── users.controller.ts  # HTTP request/response handling
+│   │       ├── users.service.ts     # User operations
+│   │       └── users.repository.ts  # Drizzle queries
 │   ├── app.ts                  # Express app and middleware
 │   └── server.ts               # Starts server and database check
 ├── drizzle/
-│   ├── 20261229191538_fuzzy_the_hand/     # Creates users table
-│   └── 20261229191636_short_warpath/      # Adds unique phone column
+│   └── <timestamp_migration_name>/ # Generated SQL migrations and snapshots
 ├── .env.example                # Empty example file
 ├── .gitignore
 ├── biome.json                  # Lint and format settings
@@ -126,10 +132,56 @@ Each migration folder has `migration.sql` and `snapshot.json`.
 
 ## 🌐 API Routes
 
-| Method | Path         | Status                      |
-| ------ | ------------ | --------------------------- |
-| `GET`  | `/`          | ✅ Working                  |
-| `GET`  | `/api/users` | 🚧 Declared, no handler yet |
+| Method | Path             | Behavior                                      |
+| ------ | ---------------- | --------------------------------------------- |
+| `GET`  | `/`              | Project status response                       |
+| `GET`  | `/api/users`     | Return all users                              |
+| `POST` | `/api/users`     | Create a user                                 |
+| `GET`  | `/api/users/:id` | Return one user, or `404` if the ID is absent |
+
+### List users
+
+```http
+GET /api/users
+```
+
+Returns `200` with a `data` array:
+
+```json
+{
+	"success": true,
+	"message": "User retrieved successfully",
+	"data": []
+}
+```
+
+### Create a user
+
+```http
+POST /api/users
+Content-Type: application/json
+```
+
+```json
+{
+	"name": "Sam User",
+	"email": "sam@example.com",
+	"age": 25,
+	"phone": "555-0100"
+}
+```
+
+`phone` is optional. A successful request returns `201` and the created record
+under `data`.
+
+### Get a user by ID
+
+```http
+GET /api/users/1
+```
+
+A matching ID returns `200` with one user object under `data`. If no user
+matches, the API returns `404` with `"User not found"`.
 
 **`GET /` response (200):**
 
@@ -141,7 +193,8 @@ Each migration folder has `migration.sql` and `snapshot.json`.
 }
 ```
 
-CORS allows only `http://localhost:3000`.
+CORS allows only `http://localhost:3000`. All user endpoints require the
+PostgreSQL database to be available.
 
 ---
 
@@ -161,7 +214,10 @@ CORS allows only `http://localhost:3000`.
 | `name`  | varchar(255) | Required                    |
 | `email` | varchar(255) | Required, unique            |
 | `age`   | integer      | Required                    |
-| `phone` | varchar(20)  | Unique, default `"null"`    |
+| `phone` | varchar(20)  | Optional, unique             |
+
+The users repository also contains update and delete database operations, but
+there are currently no HTTP routes for updating or deleting users.
 
 **After changing the schema:**
 
@@ -215,21 +271,22 @@ bun run db:migrate    # apply it
 | Port missing or invalid        | Set a number in `PORT`                                      |
 | Port already in use            | Stop the other process or change `PORT`                     |
 | CORS error                     | Send requests from `http://localhost:3000`                  |
-| `/api/users` gives no response | Add a route handler                                         |
+| User endpoint returns a database error | Check PostgreSQL is running, `DATABASE_URL` is correct, and migrations have been applied |
 
 ---
 
 ## 🐞 Known Issues
 
-- `env.ts` turns a missing `DATABASE_URL` into the text `"undefined"`, so the missing-value check may not work.
-- `phone` defaults to the text `"null"`. Because `phone` is unique, a second user without a phone will fail to save.
+- `env.ts` converts a missing `DATABASE_URL` to the text `"undefined"`, so its missing-value check may not detect an unset variable.
+- The duplicate-email lookup in the user service does not await the repository query, so the intended duplicate-email response is not reliably reached. PostgreSQL still enforces the unique email constraint.
+- `bun run typecheck` currently runs `bun check` (Biome), not the TypeScript compiler.
 
 ---
 
 ## 🗺️ Roadmap
 
-- [ ] `/api/users` handler
-- [ ] User create, read, update and delete
+- [x] User create and read endpoints
+- [ ] User update and delete endpoints
 - [ ] Authentication routes (password hashing and JWT)
 - [ ] Task and task-flow routes
 - [ ] Tests
