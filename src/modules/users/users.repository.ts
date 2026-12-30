@@ -7,7 +7,11 @@ export const findAll = () => {
 }
 
 export const findByID = async (id: number) => {
-	const user = await db.select().from(usersTable).where(eq(usersTable.id, id))
+	const [user] = await db
+		.select()
+		.from(usersTable)
+		.where(eq(usersTable.id, id))
+		.limit(1)
 	return user
 }
 

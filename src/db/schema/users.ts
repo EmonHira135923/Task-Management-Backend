@@ -5,7 +5,7 @@ export const usersTable = pgTable("users", {
 	name: varchar({ length: 255 }).notNull(),
 	email: varchar({ length: 255 }).notNull().unique(),
 	age: integer().notNull(),
-	phone: varchar({ length: 20 }).unique().default("null"),
+	phone: varchar({ length: 20 }).unique(),
 })
 
 export type User = typeof usersTable.$inferSelect

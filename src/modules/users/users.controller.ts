@@ -11,7 +11,7 @@ export const createUser = async(req:Request,res:Response) => {
         })
         return;
     }
-    res.status(201).json({
+    return res.status(201).json({
         success:true,
         message:"User created successfully",
         data:result.data
@@ -28,13 +28,18 @@ export const getAllUsers = async(_req:Request,res:Response) => {
 }
 
 export const getUserById = async(req:Request,res:Response) => {
-    const id = Number(req.params.id)
+    const id = Number(req.params.id);
     const user = await userService.getUserById(id);
     if(!user){
-        res.status(404).json({
+        return res.status(404).json({
             success:false,
             message:"User not found",
             data:user
         })
     }
+    return res.status(200).json({
+        success:true,
+        message:"User retrieved successfully",
+        data:user
+    })
 }

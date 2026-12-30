@@ -24,6 +24,6 @@ app.get("/", (_req: Request, res: Response) => {
 })
 
 
-app.use("/api/user",userRoutes);
+app.use("/api/users",userRoutes);
 
 export default app

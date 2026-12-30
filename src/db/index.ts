@@ -14,8 +14,6 @@ export const startDB = async () => {
 	} catch (err) {
 		console.error("Database Connection Failed!!!", err)
 		process.exitCode = 1
-	} finally {
-		await db.$client.end()
 	}
 }
 
