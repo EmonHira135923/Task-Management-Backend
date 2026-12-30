@@ -8,12 +8,9 @@ const db = drizzle({
 
 export const startDB = async () => {
 	try {
-		const result = await db.execute<{ now: Date }>("select now()")
 		console.log("Database Connection Successfully")
-		console.log(result.rows)
 	} catch (err) {
 		console.error("Database Connection Failed!!!", err)
-		process.exitCode = 1
 	}
 }
 

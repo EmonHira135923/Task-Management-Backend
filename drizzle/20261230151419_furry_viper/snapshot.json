@@ -1,38 +1,29 @@
 {
-  "type": "diff",
-  "version": "10",
-  "dialect": "postgres",
-  "id": "046b8686-8672-4147-8527-fc2a918fe30d",
-  "prevIds": [
-    "2727d564-a143-4b5d-adf8-581e31ed7828"
-  ],
-  "footprints": [
-    {
-      "statementType": "alter_column",
-      "statementTarget": [
-        "column",
-        "public",
-        "users",
-        "phone"
-      ],
-      "writes": [
-        "s|colprop|public.users.phone.default"
-      ],
-      "reads": [
-        "n|tbl|public.users",
-        "n|sch|public",
-        "n|col|public.users.phone"
-      ],
-      "sqlHash": "1162193e1e259916"
-    }
-  ],
-  "deltas": [
-    {
-      "op": "alter",
-      "key": "columns\u0000[\"public\",\"users\",\"phone\"]",
-      "set": {
-        "default": null
-      }
-    }
-  ]
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "046b8686-8672-4147-8527-fc2a918fe30d",
+	"prevIds": ["2727d564-a143-4b5d-adf8-581e31ed7828"],
+	"footprints": [
+		{
+			"statementType": "alter_column",
+			"statementTarget": ["column", "public", "users", "phone"],
+			"writes": ["s|colprop|public.users.phone.default"],
+			"reads": [
+				"n|tbl|public.users",
+				"n|sch|public",
+				"n|col|public.users.phone"
+			],
+			"sqlHash": "1162193e1e259916"
+		}
+	],
+	"deltas": [
+		{
+			"op": "alter",
+			"key": "columns\u0000[\"public\",\"users\",\"phone\"]",
+			"set": {
+				"default": null
+			}
+		}
+	]
 }

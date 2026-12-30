@@ -17,4 +17,3 @@ export const createUser = async (payload: NewUser) => {
 	const user = await userRepository.create(payload)
 	return { ok: true as const, data: user }
 }
-
