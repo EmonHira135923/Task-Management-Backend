@@ -1,6 +1,9 @@
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import express, { type Request, type Response } from "express"
+import db from "./db/index.js"
+import { usersTable } from "./db/schema/users.js"
+import { eq } from "drizzle-orm"
 
 const app = express()
 
@@ -19,6 +22,44 @@ app.get("/", (_req: Request, res: Response) => {
 		success: true,
 		message: "Task-Flow-Management Project Working",
 		author: "Emon Hossain Hira",
+	})
+})
+
+app.get("/api/users",async(_req:Request,res:Response)=>{
+	const result = await db.select().from(usersTable)
+	res.status(200).json({
+		success:true,
+		message:"Users retrieved successfully",
+		data:result
+	})
+})
+
+app.post("/api/users",async(req:Request,res:Response)=>{
+	const [result] = await db.insert(usersTable).values(req.body).returning()
+	res.status(201).json({
+		success:true,
+		message:"User created successfully",
+		data:result
+	})
+})
+
+
+app.get("/api/users/:id",async(req:Request,res:Response)=>{
+	const id = Number(req.params.id)
+	const [result] = await db.select().from(usersTable).where(eq(usersTable.id,id))
+
+	if(!result){
+		res.status(404).json({
+			success:false,
+			message:"User not found",
+		})
+		return;
+	}
+
+	res.status(200).json({
+		success:true,
+		message:"User retrieved successfully",
+		data:result
 	})
 })
 
